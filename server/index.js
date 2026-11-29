@@ -15,6 +15,7 @@ export function createApp() {
   app.use(compression());
 
   app.use('/api', apiRouter);
+  app.use('/data', express.static(path.join(__dirname, '../data'), { maxAge: '1h' }));
   app.use(express.static(path.join(__dirname, '../public'), { maxAge: '1h' }));
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

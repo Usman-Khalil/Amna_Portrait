@@ -6,7 +6,7 @@ const canvas = $('c'), stage = $('stage'), status = $('status');
 async function boot() {
   let portrait;
   try {
-    const res = await fetch('/api/portrait');
+    const res = await fetch(new URL('../data/portrait.json', import.meta.url));
     if (!res.ok) throw new Error((await res.json()).error || res.statusText);
     portrait = await res.json();
   } catch (err) {

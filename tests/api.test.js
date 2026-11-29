@@ -24,6 +24,13 @@ test('GET /api/portrait returns a consistent grid', async () => {
   assert.equal(Buffer.from(p.data, 'base64').length, p.cols * p.rows);
 });
 
+test('serves static portrait data for GitHub Pages-compatible frontend', async () => {
+  const r = await fetch(`${base}/data/portrait.json`);
+  assert.equal(r.status, 200);
+  const p = await r.json();
+  assert.equal(Buffer.from(p.data, 'base64').length, p.cols * p.rows);
+});
+
 test('serves the frontend', async () => {
   const r = await fetch(`${base}/`);
   assert.equal(r.status, 200);

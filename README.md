@@ -46,7 +46,9 @@ docker build -t ascii-portrait .
 docker run -p 3000:3000 ascii-portrait
 ```
 
-## Render
-The included `render.yaml` deploys the Docker app as a Render web service and checks
-`/api/health`. To publish it, create a Blueprint in the Render dashboard and select this
-GitHub repository. Render will build and deploy the app, then provide its public URL.
+## GitHub Pages
+GitHub Pages hosts the static frontend; it does not run the Express API. The Pages workflow
+generates the portrait JSON, publishes it alongside the frontend, and deploys on pushes to
+`main`. In the repository settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions**. The project site will be available at
+`https://<owner>.github.io/<repository>/`.
