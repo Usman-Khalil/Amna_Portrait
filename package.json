@@ -1,0 +1,25 @@
+{
+  "name": "ascii-portrait",
+  "version": "1.0.0",
+  "description": "Interactive ASCII-art portrait website with a Node.js/Express backend and a sharp-based image pipeline",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "node scripts/generate-ascii.js",
+    "start": "node server/index.js",
+    "dev": "nodemon --watch server --watch config.js --ext js,json server/index.js",
+    "build": "npm run generate",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
