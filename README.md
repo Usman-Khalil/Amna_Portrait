@@ -45,3 +45,8 @@ npm test
 docker build -t ascii-portrait .
 docker run -p 3000:3000 ascii-portrait
 ```
+
+## Render
+The included `render.yaml` deploys the Docker app as a Render web service and checks
+`/api/health`. To publish it, create a Blueprint in the Render dashboard and select this
+GitHub repository. Render will build and deploy the app, then provide its public URL.
