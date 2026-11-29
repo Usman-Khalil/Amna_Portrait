@@ -36,7 +36,7 @@ async function boot() {
     $('bMode').textContent = 'Mode: ' + (attract ? 'sink' : 'rise');
   };
   $('bReplay').onclick = () => engine.replay();
-  status.textContent = 'move over the portrait to make characters rise; click for an upward ripple';
+  status.textContent = '';
   engine.start();
 }
 boot();
