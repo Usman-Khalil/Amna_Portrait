@@ -4,6 +4,10 @@ Interactive ASCII-art portrait website. A Node.js pipeline turns a photo into a 
 an Express server serves it over an API, and the browser renders it live on a canvas with
 mouse/touch physics, ripples, an intro animation, and a black/white invert mode.
 
+## Links
+- **Live site:** https://usman-khalil.github.io/Ascii-Portrait/
+- **Repository:** https://github.com/Usman-Khalil/Ascii-Portrait
+
 ## Stack
 - **Backend:** Node.js (ESM), Express, helmet, compression, dotenv
 - **Image pipeline:** sharp (rotate, crop, CLAHE contrast, sharpen, resample)
@@ -36,9 +40,11 @@ npm test
 2. Edit `config.js` (`rotate`, `crop`, `cols`). More `cols` = sharper, heavier.
 3. Run `npm run generate` and restart.
 
-## API
+## API (Node.js server)
 - `GET /api/health` -> `{ status, uptime }`
 - `GET /api/portrait` -> `{ cols, rows, ramp, generatedAt, data }` (`data` is base64, one brightness byte per cell)
+
+The GitHub Pages deployment is static and does not provide these API endpoints.
 
 ## Docker
 ```bash
@@ -49,6 +55,4 @@ docker run -p 3000:3000 ascii-portrait
 ## GitHub Pages
 GitHub Pages hosts the static frontend; it does not run the Express API. The Pages workflow
 generates the portrait JSON, publishes it alongside the frontend, and deploys on pushes to
-`main`. In the repository settings, set **Pages → Build and deployment → Source** to
-**GitHub Actions**. The project site will be available at
-`https://<owner>.github.io/<repository>/`.
+`main`. The public site is available at https://usman-khalil.github.io/Ascii-Portrait/.
